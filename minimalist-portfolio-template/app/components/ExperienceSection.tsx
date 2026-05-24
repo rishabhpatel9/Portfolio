@@ -1,6 +1,19 @@
 const ExperienceSection = () => {
 	const experiences = [
 		{
+			role: 'Service Desk Support Analyst',
+			company: 'PMC',
+			period: 'May 2026 - Present',
+			location: 'Vadodara, India',
+			highlights: [
+				'Deliver high-quality operational and technical systems support to UK & US based retail clients, focusing on maximizing first-point-of-contact resolution (FCR) and customer satisfaction.',
+				'Accurately log, track, and manage incident tickets within the IMS, documenting technical descriptions, troubleshooting steps, and third-party escalations from registration to closure.',
+				'Diagnose and resolve customer issues related to retail systems (EPOS/tills/SCOs, PMS, store servers and reservation systems) by leveraging knowledge bases, site history, and technical documentation.',
+				'Collaborate across co-located teams in the UK and India, coordinating daily activities and supporting a 24/7 rotational shift coverage to ensure seamless support delivery.',
+				'Partner with the management team to continually refine standard operating procedures (SOPs), Knowledge Base articles, improve support best practices, and maintain clear communications on critical incidents.',
+			],
+		},
+		{
 			role: 'Technical Services Analyst (Zone 1)',
 			company: 'HCA Healthcare',
 			period: 'Oct 2025 - Jan 2026',
