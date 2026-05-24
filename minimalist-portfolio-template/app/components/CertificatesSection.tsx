@@ -1,6 +1,12 @@
 const CertificatesSection = () => {
     const certificates = [
         {
+            name: 'Google Cybersecurity Specialization',
+            issuer: 'Coursera',
+            date: 'May 2026',
+            url: 'https://coursera.org/share/b829f2b0e54dbe21c7147748ceb0d1ee',
+        },
+        {
             name: 'Quickstart: LangGraph Essentials - Python',
             issuer: 'LangChain Academy',
             date: 'Mar 2026',
