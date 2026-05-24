@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 		siteName: "Rishabh Patel Portfolio",
 		images: [
 			{
-				url: "/portrait.jpeg", // Must be an absolute URL or starting with '/'
+				url: "/portrait.jpg", // Must be an absolute URL or starting with '/'
 				width: 1200,
 				height: 630,
 				alt: "Rishabh Patel - AI & IT Professional",
