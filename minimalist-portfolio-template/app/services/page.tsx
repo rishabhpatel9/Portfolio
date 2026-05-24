@@ -7,11 +7,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function ServicesPage() {
 	const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
 	const [formSubmitted, setFormSubmitted] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [submitError, setSubmitError] = useState<string | null>(null);
 	const [formData, setFormData] = useState({
 		name: '',
 		email: '',
 		serviceType: 'Slow computer/phone help',
-		supportFormat: 'Asynchronous support (weekdays)',
 		message: '',
 	});
 
@@ -22,20 +23,56 @@ export default function ServicesPage() {
 		});
 	};
 
-	const handleFormSubmit = (e: React.FormEvent) => {
+	const handleFormSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
-		// Mock submission
-		setFormSubmitted(true);
-		setTimeout(() => {
-			// Clear form
-			setFormData({
-				name: '',
-				email: '',
-				serviceType: 'Slow computer/phone help',
-				supportFormat: 'Asynchronous support (weekdays)',
-				message: '',
+		setIsSubmitting(true);
+		setSubmitError(null);
+
+		const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "a29bef5e-6df7-48c0-bf33-0cc65ba260d6";
+
+		// Honeypot spam check
+		const form = e.target as HTMLFormElement;
+		const botcheck = form.elements.namedItem("botcheck") as HTMLInputElement;
+		if (botcheck && botcheck.checked) {
+			setIsSubmitting(false);
+			return;
+		}
+
+		try {
+			const response = await fetch("https://api.web3forms.com/submit", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Accept: "application/json",
+				},
+				body: JSON.stringify({
+					access_key: accessKey,
+					name: formData.name,
+					email: formData.email,
+					subject: `New Portfolio Inquiry from ${formData.name}`,
+					serviceType: formData.serviceType,
+					message: formData.message,
+					from_name: "Portfolio Services Form",
+				}),
 			});
-		}, 5000);
+
+			const result = await response.json();
+			if (result.success) {
+				setFormSubmitted(true);
+				setFormData({
+					name: '',
+					email: '',
+					serviceType: 'Slow computer/phone help',
+					message: '',
+				});
+			} else {
+				setSubmitError(result.message || "Failed to submit request. Please try again.");
+			}
+		} catch {
+			setSubmitError("A connection error occurred. Please check your network and try again.");
+		} finally {
+			setIsSubmitting(false);
+		}
 	};
 
 	const services = [
@@ -495,6 +532,20 @@ export default function ServicesPage() {
 								onSubmit={handleFormSubmit}
 								className="space-y-6"
 							>
+								{/* Honeypot Spam Protection Field */}
+								<input
+									type="checkbox"
+									name="botcheck"
+									className="hidden"
+									style={{ display: "none" }}
+								/>
+
+								{submitError && (
+									<div className="p-4 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-900/50 text-red-800 dark:text-red-300 text-sm">
+										{submitError}
+									</div>
+								)}
+
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 									<div className="space-y-1.5">
 										<label className="text-xs font-semibold text-gray-700 dark:text-gray-300">Name</label>
@@ -555,9 +606,20 @@ export default function ServicesPage() {
 
 								<button
 									type="submit"
-									className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors text-sm shadow-sm cursor-pointer"
+									disabled={isSubmitting}
+									className={`w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors text-sm shadow-sm cursor-pointer flex items-center justify-center gap-2 ${isSubmitting ? "opacity-75 cursor-not-allowed" : ""}`}
 								>
-									Send Request
+									{isSubmitting ? (
+										<>
+											<svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+												<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+												<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+											</svg>
+											Sending...
+										</>
+									) : (
+										"Send Request"
+									)}
 								</button>
 							</motion.form>
 						)}
