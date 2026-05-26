@@ -61,7 +61,7 @@ const ExperienceSection = () => {
 			],
 		},
 		{
-			role: '.NET Developer (Internship)',
+			role: '.NET Developer (Intern)',
 			company: 'Sannibh Technologies',
 			period: 'May 2019 - May 2019',
 			location: 'Vadodara, Gujarat',
