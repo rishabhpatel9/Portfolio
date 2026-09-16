@@ -87,7 +87,7 @@ services:
         env_file:
             - ./Intelligent-Research-Assistant/.env
         environment:
-            - LM_STUDIO_URL=http://host.docker.internal:1234/v1/chat/completions
+            - LM_STUDIO_URL=${LM_STUDIO_URL:-http://host.docker.internal:1234/v1/chat/completions}
             - PYTHONUNBUFFERED=1
         healthcheck:
             test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
