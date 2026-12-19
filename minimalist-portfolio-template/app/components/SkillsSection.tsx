@@ -16,7 +16,7 @@ const SkillsSection = () => {
 				'SEO'
 			],
 			icon: (
-				<svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#9DA2AF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+				<svg className="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
 					<path d="m18 16 4-4-4-4M6 8l-4 4 4 4" />
 				</svg>
 			),
@@ -44,7 +44,7 @@ const SkillsSection = () => {
 				'Data Wrangling'
 			],
 			icon: (
-				<svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#9DA2AF" strokeWidth="2">
+				<svg className="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
 					<path d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
 				</svg>
 			),
@@ -68,7 +68,7 @@ const SkillsSection = () => {
 				'Gemini AI'
 			],
 			icon: (
-				<svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#9DA2AF" strokeWidth="2">
+				<svg className="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
 					<path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
 				</svg>
 			),
@@ -81,7 +81,7 @@ const SkillsSection = () => {
 				<div className="space-y-4">
 					{skills.map((skillGroup) => (
 						<div key={skillGroup.category}>
-							<h4 className="text-sm font-medium text-gray-900 dark:text-white mb-2 flex items-center justify-center space-x-2">
+							<h4 className="font-mono text-[11px] font-medium uppercase tracking-wider text-fg-muted mb-2.5 flex items-center justify-center space-x-2">
 								{skillGroup.icon}
 								<span>{skillGroup.category}</span>
 							</h4>
@@ -89,7 +89,7 @@ const SkillsSection = () => {
 								{skillGroup.items.map((skill) => (
 									<span
 										key={skill}
-										className="px-2.5 py-1 text-xs bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full ring-1 ring-gray-200 dark:ring-gray-700"
+										className="px-2.5 py-1 text-xs bg-bg text-fg rounded-full border border-border"
 									>
 										{skill}
 									</span>

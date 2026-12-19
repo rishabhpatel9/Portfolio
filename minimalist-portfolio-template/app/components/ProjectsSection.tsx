@@ -4,6 +4,7 @@ const ProjectsSection = () => {
             title: 'Intelligent Research Assistant - GenAI Agentic Workflow',
             url: 'https://github.com/rishabhpatel9/Intelligent-Research-Assistant',
             liveDemoUrl: 'https://irademo.rish.click/',
+            ctaVariant: 'lime' as const,
             highlights: [
                 'Engineered a sophisticated multi-agent swarm architecture using LangGraph and LangChain to automate end-to-end research workflows, transforming simple queries into comprehensive, publication ready reports.',
                 'Developed specialized agents (Orchestrator, Scout, Reader, Critic, Synthesizer) for autonomous task decomposition, multi source searching (Tavily, DuckDuckGo, Wikipedia, ArXiv), deep web scraping (BeautifulSoup4), and recursive fact checking (ReAct loop).',
@@ -16,6 +17,7 @@ const ProjectsSection = () => {
             title: 'CCTV Threat Detection - Real-Time Computer Vision Pipeline',
             url: 'https://github.com/rishabhpatel9/CCTV-Threat-Detection',
             liveDemoUrl: 'https://cctvdemo.rish.click/',
+            ctaVariant: 'lime' as const,
             highlights: [
                 'Built an end-to-end computer vision pipeline to analyze live CCTV video feeds, automatically detecting security threats like weapons and violence to enable rapid incident response.',
                 'Trained and integrated a multi-model architecture combining YOLOv8, SlowFast and pre-trained I3D ResNet-50.',
@@ -28,6 +30,7 @@ const ProjectsSection = () => {
             url: 'https://github.com/rishabhpatel9/Healthcare-Triage-Assistant',
             // liveDemoUrl: 'https://healthcare-triage-assistant.onrender.com/',
             liveDemoUrl: 'https://htademo.rish.click/',
+            ctaVariant: 'lime' as const,
             highlights: [
                 'Built an application for non-clinical hospital staff to predict patient triage levels from vitals, enabling better prioritization.',
                 'Trained ML model on Synthetic Medical Triage Priority Dataset (Kaggle) using scikit-learn, pandas, seaborn, joblib.',
@@ -64,6 +67,7 @@ const ProjectsSection = () => {
             title: 'Controlling Operating System and Applications using Hand Motion Gestures',
             url: 'https://github.com/rishabhpatel9/Gesture-Control',
             demoVideoUrl: 'https://youtu.be/5vxY9YvVFOA',
+            ctaVariant: 'lime' as const,
             highlights: [
                 'Created a Python and OpenCV based system that controls applications and OS in a Linux environment using motion gestures from a laptop webcam based on a gesture recognition model trained using supervised machine learning.',
                 'Application dependent gesture mapping to execute different commands with the use of PyautoGUI.',
@@ -72,23 +76,31 @@ const ProjectsSection = () => {
         }
     ];
 
+    const getCtaClasses = (variant?: 'lime' | 'ink') => {
+        if (variant === 'ink') {
+            return 'inline-flex items-center px-3.5 py-1.5 text-xs font-semibold text-ink-btn-fg bg-ink-btn rounded-full hover:bg-ink-btn-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors max-w-max';
+        }
+        return 'inline-flex items-center px-3.5 py-1.5 text-xs font-semibold text-highlight-fg bg-highlight rounded-full hover:bg-highlight-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 transition-colors max-w-max';
+    };
+
     return (
-        <div className="py-6 bg-white dark:bg-gray-900 px-6">
-            <div className="space-y-4 max-w-2xl mx-auto">
+        <div className="py-8 bg-transparent px-6">
+            <div className="space-y-5 max-w-2xl mx-auto">
                 <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white text-center md:text-left">Projects</h3>
-                    <div className="h-px w-full bg-gray-200 dark:bg-gray-700 mt-2" />
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-accent text-center md:text-left mb-1">01</p>
+                    <h3 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Projects</h3>
+                    <div className="h-px w-full bg-border mt-2" />
                 </div>
 
                 <div className="flex flex-col">
                     {projects.map((project, idx) => (
-                        <div key={idx} className="relative pl-4 border-l-2 border-gray-200 dark:border-gray-700 pb-6 last:pb-0">
-                            <div className="absolute -left-[5px] top-[10px] h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-600" />
-                            <div className="space-y-1">
-                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                                    <h4 className="text-md font-medium text-gray-900 dark:text-white">
+                        <div key={idx} className="group relative pl-5 border-l border-border pb-7 last:pb-0">
+                            <div className="absolute -left-[5px] top-[9px] h-2.5 w-2.5 rounded-full bg-border group-hover:bg-accent transition-colors" />
+                            <div className="space-y-2">
+                                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                                    <h4 className="text-md font-semibold text-fg leading-snug">
                                         {project.url ? (
-                                            <a href={project.url} target="_blank" rel="noopener noreferrer" className="hover:underline text-blue-600 dark:text-blue-400">
+                                            <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-4">
                                                 {project.title}
                                             </a>
                                         ) : (
@@ -101,7 +113,7 @@ const ProjectsSection = () => {
                                                 href={project.liveDemoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors max-w-max"
+                                                className={getCtaClasses(project.ctaVariant)}
                                             >
                                                 Try Live Demo
                                                 <svg className="w-3 h-3 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
@@ -114,7 +126,7 @@ const ProjectsSection = () => {
                                                 href={project.demoVideoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 transition-colors max-w-max"
+                                                className={getCtaClasses(project.ctaVariant)}
                                             >
                                                 See Demo Video
                                                 <svg className="w-3 h-3 ml-1.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
@@ -124,12 +136,12 @@ const ProjectsSection = () => {
                                         )}
                                     </div>
                                 </div>
-                                <ul className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed list-disc pl-4 space-y-1 mt-2">
+                                <ul className="text-sm text-fg-muted leading-relaxed list-disc pl-4 space-y-1">
                                     {project.highlights.map((highlight, hIdx) => (
                                         <li key={hIdx}>
                                             {highlight.includes(': ') ? (
                                                 <>
-                                                    <strong className="text-gray-800 dark:text-gray-200">{highlight.split(': ')[0]}:</strong>
+                                                    <strong className="text-fg font-medium">{highlight.split(': ')[0]}:</strong>
                                                     {' ' + highlight.split(': ').slice(1).join(': ')}
                                                 </>
                                             ) : (

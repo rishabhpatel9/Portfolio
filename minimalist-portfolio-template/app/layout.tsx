@@ -1,16 +1,35 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
+const plusJakartaSans = Plus_Jakarta_Sans({
+	variable: '--font-jakarta',
 	subsets: ['latin'],
+	weight: ['400', '500', '600', '700'],
 });
 
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
+const inter = Inter({
+	variable: '--font-inter',
 	subsets: ['latin'],
+	weight: ['400', '500', '600', '700'],
 });
+
+const jetbrainsMono = JetBrains_Mono({
+	variable: '--font-jetbrains-mono',
+	subsets: ['latin'],
+	weight: ['400', '500', '600'],
+});
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored === 'light' || stored === 'dark') {
+      document.documentElement.setAttribute('data-theme', stored);
+    }
+  } catch (e) {}
+})();
+`;
 
 export const metadata: Metadata = {
 	title: 'Rishabh Patel - AI & IT Professional',
@@ -32,27 +51,29 @@ export const metadata: Metadata = {
 	authors: [{ name: 'Rishabh Patel' }],
 	creator: 'Rishabh Patel',
 	openGraph: {
-		title: "Rishabh Patel - AI & IT Professional",
-		description: "Portfolio of Rishabh Patel, showcasing experience in applied Machine Learning, managing enterprise systems, and infrastructure reliability.",
-		url: "https://rish.click",
-		siteName: "Rishabh Patel Portfolio",
+		title: 'Rishabh Patel - AI & IT Professional',
+		description:
+			'Portfolio of Rishabh Patel, showcasing experience in applied Machine Learning, managing enterprise systems, and infrastructure reliability.',
+		url: 'https://rish.click',
+		siteName: 'Rishabh Patel Portfolio',
 		images: [
 			{
-				url: "/portrait.jpg", // Must be an absolute URL or starting with '/'
+				url: '/portrait.jpg',
 				width: 1200,
 				height: 630,
-				alt: "Rishabh Patel - AI & IT Professional",
+				alt: 'Rishabh Patel - AI & IT Professional',
 			},
 		],
-		locale: "en_US",
-		type: "website",
+		locale: 'en_US',
+		type: 'website',
 	},
 	twitter: {
-		card: "summary_large_image",
-		title: "Rishabh Patel - AI & IT Professional",
-		description: "Portfolio of Rishabh Patel, showcasing experience in applied Machine Learning, managing enterprise systems, and infrastructure reliability.",
-		images: ["/portrait.jpeg"], // Must be an absolute URL or starting with '/'
-		creator: "@rishabhpatel9",
+		card: 'summary_large_image',
+		title: 'Rishabh Patel - AI & IT Professional',
+		description:
+			'Portfolio of Rishabh Patel, showcasing experience in applied Machine Learning, managing enterprise systems, and infrastructure reliability.',
+		images: ['/portrait.jpeg'],
+		creator: '@rishabhpatel9',
 	},
 	robots: {
 		index: true,
@@ -73,8 +94,13 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
+		<html lang="en" suppressHydrationWarning>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+			</head>
+			<body className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-bg text-fg`}>
+				{children}
+			</body>
 		</html>
 	);
 }

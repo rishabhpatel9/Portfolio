@@ -63,29 +63,30 @@ const CertificatesSection = () => {
     ];
 
     return (
-        <div className="py-6 bg-white dark:bg-gray-900 px-6">
-            <div className="space-y-4 max-w-2xl mx-auto">
+        <div className="py-8 bg-transparent px-6">
+            <div className="space-y-5 max-w-2xl mx-auto">
                 <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white text-center md:text-left">Certificates</h3>
-                    <div className="h-px w-full bg-gray-200 dark:bg-gray-700 mt-2" />
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-accent text-center md:text-left mb-1">03</p>
+                    <h3 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Certificates</h3>
+                    <div className="h-px w-full bg-border mt-2" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     {certificates.map((cert, idx) => (
-                        <div key={idx} className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-700 flex flex-col justify-between">
+                        <div key={idx} className="bg-surface p-4 rounded-xl border border-border hover:border-fg/30 transition-colors flex flex-col justify-between">
                             <div className="space-y-1">
-                                <h4 className="text-sm font-medium text-gray-900 dark:text-white leading-tight">
+                                <h4 className="text-sm font-medium text-fg leading-snug">
                                     {cert.url ? (
-                                        <a href={cert.url} target="_blank" rel="noopener noreferrer" className="hover:underline text-blue-600 dark:text-blue-400">
+                                        <a href={cert.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-4">
                                             {cert.name}
                                         </a>
                                     ) : (
                                         cert.name
                                     )}
                                 </h4>
-                                <p className="text-xs text-gray-600 dark:text-gray-400">{cert.issuer}</p>
+                                <p className="text-xs text-fg-muted">{cert.issuer}</p>
                             </div>
-                            <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">{cert.date}</p>
+                            <p className="font-mono text-[11px] uppercase tracking-wider text-fg-muted mt-3">{cert.date}</p>
                         </div>
                     ))}
                 </div>
