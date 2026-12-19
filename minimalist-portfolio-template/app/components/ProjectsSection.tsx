@@ -6,11 +6,20 @@ const ProjectsSection = () => {
             liveDemoUrl: 'https://irademo.rish.click/',
             ctaVariant: 'lime' as const,
             highlights: [
-                'Engineered a sophisticated multi-agent swarm architecture using LangGraph and LangChain to automate end-to-end research workflows, transforming simple queries into comprehensive, publication ready reports.',
-                'Developed specialized agents (Orchestrator, Scout, Reader, Critic, Synthesizer) for autonomous task decomposition, multi source searching (Tavily, DuckDuckGo, Wikipedia, ArXiv), deep web scraping (BeautifulSoup4), and recursive fact checking (ReAct loop).',
-                'Integrated "Human in the Loop" planning with an interactive research plan editor and real time "Thinking Log" for transparent agent reasoning and user intervention.',
-                'Prioritized data privacy by integrating local LLMs via LM Studio (Qwen3.5 9B, Qwen3.5 2B or Qwen3.5 0.8B for fallback) and optimized reliability with an SQLite caching layer and "self healing" JSON parsing (json-repair).',
-                'Built a full stack Progressive Web App (PWA) using FastAPI/Pydantic and Gradio, safeguarded using captcha, fully containerized with Docker and the UV package manager for rapid, portable deployment.',
+                'Engineered a multi-agent swarm architecture to automate end-to-end research workflows, transforming simple queries into comprehensive, publication-ready reports.',
+                'Developed specialized agents (Orchestrator, Scout, Reader, Critic, Synthesizer) for autonomous task decomposition, multi-source searching, deep web scraping, and recursive fact checking (ReAct loop).',
+                'Integrated "Human in the Loop" planning with an interactive research plan editor and real-time "Thinking Log" for transparent agent reasoning and user intervention.',
+                'Prioritized data privacy by running local LLMs with tiered fallback models, and optimized reliability with a caching layer and "self-healing" JSON parsing.',
+                'Built as a full-stack Progressive Web App (PWA) safeguarded with CAPTCHA for rapid, portable deployment.',
+            ],
+            techStack: [
+                { label: 'Orchestration', value: 'LangGraph, LangChain' },
+                { label: 'Search & Scraping', value: 'Tavily, DuckDuckGo, Wikipedia, ArXiv, BeautifulSoup4' },
+                { label: 'Local LLMs', value: 'LM Studio (Qwen3.5 9B / 2B / 0.8B)' },
+                { label: 'Backend', value: 'FastAPI, Pydantic' },
+                { label: 'Frontend', value: 'Gradio' },
+                { label: 'Database & Parsing', value: 'SQLite, json-repair' },
+                { label: 'Containerization & Packaging', value: 'Docker, UV' },
             ]
         },
         {
@@ -20,9 +29,15 @@ const ProjectsSection = () => {
             ctaVariant: 'lime' as const,
             highlights: [
                 'Built an end-to-end computer vision pipeline to analyze live CCTV video feeds, automatically detecting security threats like weapons and violence to enable rapid incident response.',
-                'Trained and integrated a multi-model architecture combining YOLOv8, SlowFast and pre-trained I3D ResNet-50.',
-                'Deployed full stack with FastAPI (backend), Streamlit (live stream and upload frontends), and Docker (containerization).',
+                'Trained and integrated a multi-model architecture to handle both object detection and action recognition.',
                 'Engineered a custom rule-based fusion layer to combine simultaneous multi-model inferences into a unified threat score.',
+                'Deployed as a full-stack application supporting both live stream and video upload workflows.',
+            ],
+            techStack: [
+                { label: 'Models & CV', value: 'YOLOv8, SlowFast, I3D ResNet-50' },
+                { label: 'Backend', value: 'FastAPI' },
+                { label: 'Frontend', value: 'Streamlit' },
+                { label: 'Containerization', value: 'Docker' },
             ]
         },
         {
@@ -33,9 +48,17 @@ const ProjectsSection = () => {
             ctaVariant: 'lime' as const,
             highlights: [
                 'Built an application for non-clinical hospital staff to predict patient triage levels from vitals, enabling better prioritization.',
-                'Trained ML model on Synthetic Medical Triage Priority Dataset (Kaggle) using scikit-learn, pandas, seaborn, joblib.',
-                'Deployed full stack with FastAPI (backend), Streamlit (frontend), Docker + Render (deployment).',
-                'Integrated OpenRouter API for concise GenAI explanations of predictions; engineered prompts for token efficiency.',
+                'Trained a classification model on the Synthetic Medical Triage Priority Dataset (Kaggle) and evaluated feature relationships.',
+                'Integrated a GenAI layer for concise explanations of predictions, with prompt engineering focused on token efficiency.',
+                'Deployed as a full-stack containerized web application.',
+            ],
+            techStack: [
+                { label: 'ML & Data', value: 'scikit-learn, pandas, seaborn, joblib' },
+                { label: 'GenAI API', value: 'OpenRouter' },
+                { label: 'Backend', value: 'FastAPI' },
+                { label: 'Frontend', value: 'Streamlit' },
+                { label: 'Containerization', value: 'Docker' },
+                { label: 'Deployment', value: 'Render' },
             ]
         },
         {
@@ -43,24 +66,34 @@ const ProjectsSection = () => {
             url: 'https://github.com/rishabhpatel9/Bias-Mitigation-FaceRecog',
             highlights: [
                 'Research Aim: Investigated techniques to detect and mitigate algorithmic bias in facial recognition by designing a gender classification model as a case study.',
-                'Methodology: Designed and trained convolutional neural networks (CNNs) on multiple publicly available facial datasets. Conducted an extensive literature review to understand bias origins and fairness challenges within facial recognition.',
-                'Bias Mitigation: Implemented the AI Fairness 360 (AIF360) toolkit using reweighing and adversarial de-biasing techniques. Quantitatively evaluated bias reduction using key fairness metrics (disparate impact, statistical parity difference, equal opportunity difference, average odds difference).',
-                'Results & Contributions: Achieved a significant decrease in bias (e.g., disparate impact reduced from ~1.034 to ~1.000) while preserving high model accuracy. Addressed ethical, legal, and social implications inherent in deploying facial recognition technologies.',
+                'Methodology: Designed and trained convolutional neural networks (CNNs) on multiple publicly available facial datasets, alongside an extensive literature review on bias origins and fairness challenges.',
+                'Bias Mitigation: Applied reweighing and adversarial de-biasing techniques, quantitatively evaluating bias reduction using disparate impact, statistical parity difference, equal opportunity difference, and average odds difference.',
+                'Results & Contributions: Achieved a significant decrease in bias (e.g., disparate impact reduced from ~1.034 to ~1.000) while preserving high model accuracy, addressing ethical, legal, and social implications.',
+            ],
+            techStack: [
+                { label: 'Modeling', value: 'CNNs' },
+                { label: 'Fairness Toolkit', value: 'AI Fairness 360 (AIF360)' },
             ]
         },
         {
             title: 'Automated Driving Robot Car Simulation using Unity',
             url: '',
             highlights: [
-                'Programmed a car using C# in Unity to drive automatically on a path with turns, blockades, slopes, and angular surfaces using sensors to detect surfaces and blocks while also auto-regulating car speed.',
+                'Programmed a simulated car to drive automatically on a path with turns, blockades, slopes, and angular surfaces using sensors to detect obstacles and auto-regulate speed.',
+            ],
+            techStack: [
+                { label: 'Language', value: 'C#' },
+                { label: 'Engine', value: 'Unity' },
             ]
         },
         {
             title: 'COVID-19 Simulation using Netlogo',
             url: '',
             highlights: [
-                'Created a COVID-19 simulation that simulates how the virus is spread, the effects of vaccination/antibodies, and more.',
-                'The purpose was to study the effectiveness of various steps taken to prevent like lockdown, self isolation, and vaccination.',
+                'Created a simulation modeling how the virus spreads, the effects of vaccination and antibodies, and the effectiveness of preventative measures like lockdown, self-isolation, and vaccination.',
+            ],
+            techStack: [
+                { label: 'Simulation Platform', value: 'NetLogo' },
             ]
         },
         {
@@ -69,9 +102,14 @@ const ProjectsSection = () => {
             demoVideoUrl: 'https://youtu.be/5vxY9YvVFOA',
             ctaVariant: 'lime' as const,
             highlights: [
-                'Created a Python and OpenCV based system that controls applications and OS in a Linux environment using motion gestures from a laptop webcam based on a gesture recognition model trained using supervised machine learning.',
-                'Application dependent gesture mapping to execute different commands with the use of PyautoGUI.',
-                'Users can add application profiles, allowing them to customize the commands mapped to a gesture.',
+                'Created a webcam-based system that controls applications and the OS using motion gestures powered by a gesture recognition model trained with supervised machine learning.',
+                'Supports application-dependent gesture mapping with customizable user profiles for executing different commands.',
+            ],
+            techStack: [
+                { label: 'Language', value: 'Python' },
+                { label: 'Computer Vision', value: 'OpenCV' },
+                { label: 'Automation', value: 'PyAutoGUI' },
+                { label: 'Environment', value: 'Linux' },
             ]
         }
     ];
@@ -150,6 +188,18 @@ const ProjectsSection = () => {
                                         </li>
                                     ))}
                                 </ul>
+                                {project.techStack && project.techStack.length > 0 && (
+                                    <div className="flex flex-wrap gap-1.5 pt-1">
+                                        {project.techStack.map((tech, tIdx) => (
+                                            <span
+                                                key={tIdx}
+                                                className="px-2 py-0.5 text-[11px] bg-bg text-fg-muted rounded-full border border-border"
+                                            >
+                                                <span className="font-medium text-fg">{tech.label}:</span> {tech.value}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}
