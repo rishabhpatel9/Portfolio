@@ -193,7 +193,7 @@ const ProjectsSection = () => {
                                         {project.techStack.map((tech, tIdx) => (
                                             <span
                                                 key={tIdx}
-                                                className="px-2 py-0.5 text-[11px] bg-bg text-fg-muted rounded-full border border-border"
+                                                className="px-2.5 py-1 text-xs bg-bg text-fg-muted rounded-full border border-border"
                                             >
                                                 <span className="font-medium text-fg">{tech.label}:</span> {tech.value}
                                             </span>
