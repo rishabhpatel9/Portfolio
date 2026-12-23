@@ -72,7 +72,7 @@ export const metadata: Metadata = {
 		title: 'Rishabh Patel - AI & IT Professional',
 		description:
 			'Portfolio of Rishabh Patel, showcasing experience in applied Machine Learning, managing enterprise systems, and infrastructure reliability.',
-		images: ['/portrait.jpeg'],
+		images: ['/portrait.jpg'],
 		creator: '@rishabhpatel9',
 	},
 	robots: {

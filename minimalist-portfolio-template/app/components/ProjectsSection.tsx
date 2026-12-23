@@ -126,7 +126,7 @@ const ProjectsSection = () => {
             <div className="space-y-5 max-w-2xl mx-auto">
                 <div>
                     <p className="font-mono text-[11px] uppercase tracking-widest text-accent text-center md:text-left mb-1">01</p>
-                    <h3 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Projects</h3>
+                    <h2 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Projects</h2>
                     <div className="h-px w-full bg-border mt-2" />
                 </div>
 
@@ -136,7 +136,7 @@ const ProjectsSection = () => {
                             <div className="absolute -left-[5px] top-[9px] h-2.5 w-2.5 rounded-full bg-border group-hover:bg-accent transition-colors" />
                             <div className="space-y-2">
                                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                                    <h4 className="text-md font-semibold text-fg leading-snug">
+                                    <h3 className="text-md font-semibold text-fg leading-snug">
                                         {project.url ? (
                                             <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-4">
                                                 {project.title}
@@ -144,13 +144,14 @@ const ProjectsSection = () => {
                                         ) : (
                                             project.title
                                         )}
-                                    </h4>
+                                    </h3>
                                     <div className="flex items-center gap-2 shrink-0">
                                         {project.liveDemoUrl && (
                                             <a
                                                 href={project.liveDemoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                aria-label={`Try Live Demo: ${project.title}`}
                                                 className={getCtaClasses(project.ctaVariant)}
                                             >
                                                 Try Live Demo
@@ -164,6 +165,7 @@ const ProjectsSection = () => {
                                                 href={project.demoVideoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                aria-label={`See Demo Video: ${project.title}`}
                                                 className={getCtaClasses(project.ctaVariant)}
                                             >
                                                 See Demo Video

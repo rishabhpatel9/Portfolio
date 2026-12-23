@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import portraitImg from '../../public/portrait.jpeg';
+import portraitImg from '../../public/portrait.webp';
 import SkillsSection from './SkillsSection';
 
 const ProfileSection = () => {

@@ -79,7 +79,7 @@ const ExperienceSection = () => {
 			<div className="space-y-5 max-w-2xl mx-auto">
 				<div>
 					<p className="font-mono text-[11px] uppercase tracking-widest text-accent text-center md:text-left mb-1">02</p>
-					<h3 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Experience</h3>
+					<h2 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Experience</h2>
 					<div className="h-px w-full bg-border mt-2" />
 				</div>
 
@@ -89,7 +89,7 @@ const ExperienceSection = () => {
 							<div className="absolute -left-[5px] top-[9px] h-2.5 w-2.5 rounded-full bg-border group-hover:bg-accent transition-colors" />
 							<div className="space-y-1">
 								<div className="flex flex-col md:flex-row md:items-center md:justify-between gap-1">
-									<h4 className="text-md font-semibold text-fg">{exp.role}</h4>
+									<h3 className="text-md font-semibold text-fg">{exp.role}</h3>
 									<span className="font-mono text-[11px] uppercase tracking-wider text-fg-muted shrink-0">{exp.period}</span>
 								</div>
 								<div className="flex flex-col md:flex-row md:items-center md:justify-between">

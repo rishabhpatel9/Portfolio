@@ -67,7 +67,7 @@ const CertificatesSection = () => {
             <div className="space-y-5 max-w-2xl mx-auto">
                 <div>
                     <p className="font-mono text-[11px] uppercase tracking-widest text-accent text-center md:text-left mb-1">03</p>
-                    <h3 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Certificates</h3>
+                    <h2 className="text-lg font-semibold tracking-tight text-fg text-center md:text-left">Certificates</h2>
                     <div className="h-px w-full bg-border mt-2" />
                 </div>
 
@@ -75,7 +75,7 @@ const CertificatesSection = () => {
                     {certificates.map((cert, idx) => (
                         <div key={idx} className="bg-surface p-4 rounded-xl border border-border hover:border-fg/30 transition-colors flex flex-col justify-between">
                             <div className="space-y-1">
-                                <h4 className="text-sm font-medium text-fg leading-snug">
+                                <h3 className="text-sm font-medium text-fg leading-snug">
                                     {cert.url ? (
                                         <a href={cert.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline underline-offset-4">
                                             {cert.name}
@@ -83,7 +83,7 @@ const CertificatesSection = () => {
                                     ) : (
                                         cert.name
                                     )}
-                                </h4>
+                                </h3>
                                 <p className="text-xs text-fg-muted">{cert.issuer}</p>
                             </div>
                             <p className="font-mono text-[11px] uppercase tracking-wider text-fg-muted mt-3">{cert.date}</p>

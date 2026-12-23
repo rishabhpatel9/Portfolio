@@ -81,10 +81,10 @@ const SkillsSection = () => {
 				<div className="space-y-4">
 					{skills.map((skillGroup) => (
 						<div key={skillGroup.category}>
-							<h4 className="font-mono text-[11px] font-medium uppercase tracking-wider text-fg-muted mb-2.5 flex items-center justify-center space-x-2">
+							<h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-fg-muted mb-2.5 flex items-center justify-center space-x-2">
 								{skillGroup.icon}
 								<span>{skillGroup.category}</span>
-							</h4>
+							</h3>
 							<div className="flex flex-wrap justify-center gap-1.5">
 								{skillGroup.items.map((skill) => (
 									<span

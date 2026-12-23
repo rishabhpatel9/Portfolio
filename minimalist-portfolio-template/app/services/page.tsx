@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from '../components/ThemeToggle';
 
 export default function ServicesPage() {
@@ -232,15 +231,11 @@ export default function ServicesPage() {
 				</div>
 			</header>
 
+			<main>
 			{/* Hero Section */}
 			<section className="relative overflow-hidden py-20 lg:py-28 bg-surface border-b border-border">
 				<div className="max-w-4xl mx-auto px-6 text-center space-y-8 relative z-10">
-					<motion.div
-						initial={{ opacity: 0, y: 15 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5 }}
-						className="space-y-4"
-					>
+					<div className="space-y-4">
 						<span className="inline-flex items-center px-3 py-1 font-mono text-[11px] uppercase tracking-wider font-medium bg-accent-soft text-accent rounded-full border border-accent/20">
 							Remote IT &amp; Custom Solutions
 						</span>
@@ -250,14 +245,9 @@ export default function ServicesPage() {
 						<p className="text-lg sm:text-xl text-fg-muted max-w-2xl mx-auto leading-relaxed">
 							Affordable, outsourced technical support, private home servers, and custom digital solutions from an experienced IT/AI Specialist you can trust.
 						</p>
-					</motion.div>
+					</div>
 
-					<motion.div
-						initial={{ opacity: 0, y: 10 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.5, delay: 0.15 }}
-						className="flex flex-col sm:flex-row items-center justify-center gap-4"
-					>
+					<div className="flex flex-col sm:flex-row items-center justify-center gap-4">
 						<a
 							href="#services"
 							className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-highlight-fg bg-highlight rounded-full hover:bg-highlight-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 transition-colors cursor-pointer"
@@ -270,7 +260,7 @@ export default function ServicesPage() {
 						>
 							Book a Free 15 Min Consultation
 						</a>
-					</motion.div>
+					</div>
 				</div>
 			</section>
 
@@ -325,11 +315,9 @@ export default function ServicesPage() {
 
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 					{services.map((service, index) => (
-						<motion.div
+						<div
 							key={index}
-							whileHover={{ y: -2 }}
-							transition={{ duration: 0.2 }}
-							className="bg-surface p-8 rounded-2xl border border-border flex flex-col justify-between"
+							className="bg-surface p-8 rounded-2xl border border-border flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
 						>
 							<div className="space-y-6">
 								<div className="inline-flex items-center justify-center p-3 rounded-xl bg-bg border border-border">
@@ -352,7 +340,7 @@ export default function ServicesPage() {
 									})}
 								</ul>
 							</div>
-						</motion.div>
+						</div>
 					))}
 				</div>
 			</section>
@@ -520,29 +508,23 @@ export default function ServicesPage() {
 						</p>
 					</div>
 
-					<AnimatePresence mode="wait">
-						{formSubmitted ? (
-							<motion.div
-								initial={{ opacity: 0, scale: 0.95 }}
-								animate={{ opacity: 1, scale: 1 }}
-								exit={{ opacity: 0 }}
-								className="p-8 rounded-2xl bg-bg border border-border text-center space-y-4"
-							>
-								<div className="w-12 h-12 bg-highlight text-highlight-fg rounded-full flex items-center justify-center mx-auto">
-									<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-									</svg>
-								</div>
-								<h3 className="text-lg font-bold text-fg">Request Sent Successfully!</h3>
-								<p className="text-sm text-fg-muted leading-relaxed">
-									Thank you for reaching out! I have received your request and will review it. Expect an email reply at your address within 24 hours.
-								</p>
-							</motion.div>
-						) : (
-							<motion.form
-								onSubmit={handleFormSubmit}
-								className="space-y-6"
-							>
+					{formSubmitted ? (
+						<div className="p-8 rounded-2xl bg-bg border border-border text-center space-y-4">
+							<div className="w-12 h-12 bg-highlight text-highlight-fg rounded-full flex items-center justify-center mx-auto">
+								<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+								</svg>
+							</div>
+							<h3 className="text-lg font-bold text-fg">Request Sent Successfully!</h3>
+							<p className="text-sm text-fg-muted leading-relaxed">
+								Thank you for reaching out! I have received your request and will review it. Expect an email reply at your address within 24 hours.
+							</p>
+						</div>
+					) : (
+						<form
+							onSubmit={handleFormSubmit}
+							className="space-y-6"
+						>
 								{/* Honeypot Spam Protection Field */}
 								<input
 									type="checkbox"
@@ -559,8 +541,9 @@ export default function ServicesPage() {
 
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 									<div className="space-y-1.5">
-										<label className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Name</label>
+										<label htmlFor="contact-name" className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Name</label>
 										<input
+											id="contact-name"
 											type="text"
 											name="name"
 											required
@@ -571,8 +554,9 @@ export default function ServicesPage() {
 										/>
 									</div>
 									<div className="space-y-1.5">
-										<label className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Email Address</label>
+										<label htmlFor="contact-email" className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Email Address</label>
 										<input
+											id="contact-email"
 											type="email"
 											name="email"
 											required
@@ -586,8 +570,9 @@ export default function ServicesPage() {
 
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 									<div className="space-y-1.5">
-										<label className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">How can I help you?</label>
+										<label htmlFor="contact-service-type" className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">How can I help you?</label>
 										<select
+											id="contact-service-type"
 											name="serviceType"
 											value={formData.serviceType}
 											onChange={handleFormChange}
@@ -603,8 +588,9 @@ export default function ServicesPage() {
 								</div>
 
 								<div className="space-y-1.5">
-									<label className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Describe in detail what you&apos;d like to achieve:</label>
+									<label htmlFor="contact-message" className="font-mono text-[11px] uppercase tracking-wider font-medium text-fg-muted">Describe in detail what you&apos;d like to achieve:</label>
 									<textarea
+										id="contact-message"
 										name="message"
 										required
 										rows={4}
@@ -632,11 +618,11 @@ export default function ServicesPage() {
 										"Send Request"
 									)}
 								</button>
-							</motion.form>
-						)}
-					</AnimatePresence>
+						</form>
+					)}
 				</div>
 			</section>
+			</main>
 
 			{/* Simple Footer */}
 			<footer className="py-8 bg-transparent border-t border-border text-center text-xs text-fg-muted">
