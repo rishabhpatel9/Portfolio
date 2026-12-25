@@ -1,6 +1,12 @@
 const CertificatesSection = () => {
     const certificates = [
         {
+            name: 'Master DevOps: CI/CD, Automation & Monitoring',
+            issuer: 'Coursera',
+            date: 'Dec 2026',
+            url: 'https://coursera.org/share/3fd2f2a9d610c0ee4eded1eaf17fac2e',
+        },
+        {
             name: 'Microsoft SQL Server',
             issuer: 'Coursera',
             date: 'Dec 2026',
