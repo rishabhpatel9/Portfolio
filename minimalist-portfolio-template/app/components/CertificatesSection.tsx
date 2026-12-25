@@ -1,6 +1,12 @@
 const CertificatesSection = () => {
     const certificates = [
         {
+            name: 'Microsoft SQL Server',
+            issuer: 'Coursera',
+            date: 'Dec 2026',
+            url: 'https://coursera.org/share/ae948a4c99b27bf621450e73fc1e9aa8',
+        },
+        {
             name: 'Google Cybersecurity Specialization',
             issuer: 'Coursera',
             date: 'May 2026',
