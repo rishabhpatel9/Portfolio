@@ -7,7 +7,7 @@ const ExperienceSection = () => {
 			location: 'Vadodara, India',
 			highlights: [
 				'Deliver high-quality operational and technical systems support to major UK retailers WHSmith and TGJones, focusing on maximizing first-point-of-contact resolution (FCR), incident quality, and trading continuity.',
-				'Awarded the bi-monthly Value Champion (Nov 2026) for Taking Ownership & Going the Extra Mile—scoring 100% in both Call Quality and P1 Quality while resolving critical incidents at key WHSmith travel hubs including Gatwick and Stansted to protect live trading, and proactively untangling complex recurring issues.',
+				'Awarded the bi-monthly Value Champion (Nov 2026) for Taking Ownership & Going the Extra Mile - scoring 100% in both Call Quality and P1 Quality while resolving critical incidents at key WHSmith travel hubs including Gatwick and Stansted to protect live trading, and proactively untangling complex recurring issues.',
 				'Ramped rapidly after joining in May 2026: in my first month live on calls (Jul 2026), led the team in FCR (50%, 1st place) while ranking Top 3 in Monthly Ticket Quality and Top 5 in Ticket Closures.',
 				'Ranked #1 Top Performer for TGJones (Aug 2026) and finished as the team’s top overall peak-season performer (Nov 2026), uniquely sweeping KPI Points, Tower Award – FCR, Tower Award – Ticket Closure, and P1 Champion (WHS/TGJ) in the same cycle.',
 				'Accurately log, track, and manage incident tickets within the IMS, documenting technical descriptions, troubleshooting steps, and third-party escalations from registration to closure.',
