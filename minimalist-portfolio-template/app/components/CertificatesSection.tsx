@@ -1,10 +1,10 @@
 const CertificatesSection = () => {
     const certificates = [
         {
-            name: '',
+            name: 'Cisco Network Automation Engineering Fundamentals Specialization',
             issuer: 'Coursera',
             date: 'Dec 2026',
-            url: 'https://coursera.org/share/992263b14830b0a82e8a6160d660d683',
+            url: 'https://coursera.org/share/909173b04a25da4e8c48b544902d2d8b',
         },
         {
             name: 'Cisco Network Fundamentals Specialization',
