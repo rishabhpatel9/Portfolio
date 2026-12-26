@@ -1,13 +1,19 @@
 const CertificatesSection = () => {
     const certificates = [
         {
-            name: 'Master DevOps: CI/CD, Automation & Monitoring',
+            name: 'Microsoft SQL Server Specialization',
+            issuer: 'Coursera',
+            date: 'Dec 2026',
+            url: 'https://coursera.org/share/992263b14830b0a82e8a6160d660d683',
+        },
+        {
+            name: 'Master DevOps: CI/CD, Automation & Monitoring Specialization',
             issuer: 'Coursera',
             date: 'Dec 2026',
             url: 'https://coursera.org/share/3fd2f2a9d610c0ee4eded1eaf17fac2e',
         },
         {
-            name: 'Microsoft SQL Server',
+            name: 'Microsoft SQL Server Specialization',
             issuer: 'Coursera',
             date: 'Dec 2026',
             url: 'https://coursera.org/share/ae948a4c99b27bf621450e73fc1e9aa8',
