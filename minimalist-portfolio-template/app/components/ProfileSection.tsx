@@ -63,7 +63,7 @@ const ProfileSection = () => {
 							<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
 						</svg>
 						<a
-							href="https://maps.app.goo.gl/F5kH6zifjjCEsMz77"
+							href="https://www.google.com/maps/place/Vadodara,+Gujarat/@22.3220818,73.0906859,12z/data=!3m1!4b1!4m6!3m5!1s0x395fc8ab91a3ddab:0xac39d3bfe1473fb8!8m2!3d22.3001515!4d73.2105012!16zL20vMDJrZnhr?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="text-sm text-fg-muted hover:text-accent transition-colors"
