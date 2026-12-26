@@ -13,7 +13,7 @@ const CertificatesSection = () => {
             url: 'https://coursera.org/share/db45c5a26c9b8971751a5a077b766c8f',
         },
         {
-            name: 'Master DevOps: CI/CD, Automation & Monitoring Specialization',
+            name: 'Edureka Master DevOps: CI/CD, Automation & Monitoring Specialization',
             issuer: 'Coursera',
             date: 'Dec 2026',
             url: 'https://coursera.org/share/3fd2f2a9d610c0ee4eded1eaf17fac2e',
